@@ -170,6 +170,10 @@ written down as a deviation in the project `CLAUDE.md`.
 
 ## 4. Working solo
 
+This chapter is for one person. With a product owner who does not develop beside you, the
+size of a pull request is one issue, see [`from-idea-to-code.md`](from-idea-to-code.md)
+chapter 2. The rest still applies, because there is still only one developer.
+
 Most of this document assumes a second person. When there is not one, the rule is not
 that the process gets lighter. It is that the process has to become mechanical, because
 every check that was going to be caught socially now is not going to be caught at all.

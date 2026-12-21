@@ -1,8 +1,8 @@
 {
   "name": "wheel7",
   "displayName": "Wheel7 Engineering Standards",
-  "version": "1.18.0",
-  "description": "Engineering standards for .NET and React, plus the skills that apply them: setting up a project, adding a feature, building a component.",
+  "version": "1.19.0",
+  "description": "Engineering standards for .NET and React, plus the skills that apply them: refining an idea, designing a screen, building an approved issue, setting up a project.",
   "author": {
     "name": "Wheel7",
     "url": "https://github.com/wheel7"

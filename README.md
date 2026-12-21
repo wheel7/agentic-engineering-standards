@@ -91,6 +91,7 @@ agentic-engineering-standards/
 │   ├── plugin.json
 │   └── marketplace.json
 ├── general/            Stack-independent conventions
+│   ├── from-idea-to-code.md   How an idea becomes an approved issue, then code
 │   ├── language.md
 │   ├── testing.md
 │   ├── git-workflow.md
@@ -112,6 +113,9 @@ agentic-engineering-standards/
 │   └── ci-cd.md
 ├── skills/             Agent skills, step-by-step working instructions
 │   ├── project-setup/SKILL.md
+│   ├── refine/SKILL.md
+│   ├── prototype/SKILL.md
+│   ├── implement/SKILL.md
 │   ├── dotnet-feature/SKILL.md
 │   └── react-component/SKILL.md
 └── templates/          Files a project copies or applies
@@ -213,6 +217,13 @@ Installing them is in [Getting started](#getting-started) above. There is one wa
 the plugin, and the commands are `/wheel7:project-setup`, `/wheel7:dotnet-feature`,
 `/wheel7:react-component` and `/wheel7:aspire-run`, which starts a project locally and checks
 that it actually came up.
+
+Three more carry a feature from idea to pull request: `/wheel7:refine` interviews somebody
+until an idea is a complete issue, `/wheel7:prototype` designs the screen and
+`/wheel7:implement` builds the issue once it is approved. The first two also work for people
+who are not developers. The flow and its two gates are in
+[`general/from-idea-to-code.md`](general/from-idea-to-code.md). That document is not imported
+in a project's `CLAUDE.md`, because the skills read it when they need it.
 
 ### Where `.standards` comes from
 

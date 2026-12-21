@@ -95,6 +95,17 @@ Do that in a PR of its own, so the change in the standards is visible in the dif
 - **Most important screens / flows**: <...>
 - **External systems we integrate with**: <...>
 
+### People and approval
+
+<!-- Who decides what. One person can hold both roles. The flow and the gates are in
+     .standards/general/from-idea-to-code.md. -->
+
+- **Product owner**: <name, GitHub login, developer or not>
+- **Developer**: <name, GitHub login>
+- **Features are built from an approved issue**: refine with `/wheel7:refine`, design the
+  screen with `/wheel7:prototype` and build with `/wheel7:implement` once the developer gave
+  the issue the label `ready`.
+
 ### Authentication
 
 <!-- Authentication runs through an external provider. The identity model, the users and

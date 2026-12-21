@@ -49,6 +49,15 @@ The authentication one has three options written out with what each costs. It ma
 of them puts a test-only authentication bypass into production code, which is not a thing
 to end up with by accident.
 
+### Decided on paper, not enforced
+
+The gates in [`general/from-idea-to-code.md`](general/from-idea-to-code.md) are kept by the
+skills only. Still to work out:
+
+- a CI check that a pull request with code refers to an issue with the label `ready`;
+- required approval by the developer when a product owner can also push. A developer cannot
+  approve their own pull request and the ruleset has no bypass, so the two collide.
+
 ### Waiting on a trigger, not on a decision
 
 | Question | Decide when |
