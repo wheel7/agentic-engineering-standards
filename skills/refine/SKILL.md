@@ -33,9 +33,17 @@ Find out who you are talking to: compare `gh api user --jq .login` with the role
 
 Start with one or two sentences that say what you think the idea is. Then ask.
 
-- **One question at a time.** Wait for the answer. The next question depends on it.
-- **Give your own proposal with every question**, and why. Agreeing or disagreeing is easier
-  than starting from nothing.
+- **Treat the idea as a tree of decisions.** Every answer opens the decisions that hang off it.
+  Ask only what can be answered now. A question that depends on an answer you do not have yet
+  waits, and you never guess that answer to get on.
+- **One question at a time** to somebody who is not a developer. Wait for the answer.
+- **In rounds to a developer**: ask everything that can be answered now in one go, numbered, and
+  wait. Then work out what the answers opened up and ask the next round. Go one at a time when
+  the developer prefers that.
+- **Give your own proposal with every question**, and why. Word the question so that "yes"
+  accepts the proposal.
+- **Facts are yours, decisions are theirs.** Look a fact up, in a subagent when it takes a lot of
+  reading. Put every decision to the user, also when the answer looks obvious to you.
 - **In the language of the user and in everyday words.** To somebody who is not a developer,
   no words such as endpoint, entity, state or RBAC. Ask "who may see this?".
 - **Use examples.** "A teacher has two groups and opens this on Monday morning. What do they
@@ -50,7 +58,8 @@ Start with one or two sentences that say what you think the idea is. Then ask.
 Technical questions do not go to somebody who is not a developer. Collect them for the
 section "For the developer" in the issue. When the developer is the one talking, ask them.
 
-Cover these, in the order the conversation takes. Skip what does not apply.
+Check the tree against this list, so no branch is forgotten. It is not a questionnaire: follow
+the order of the conversation and skip what does not apply.
 
 | Subject | What you need to know |
 |---|---|
@@ -69,8 +78,11 @@ Cover these, in the order the conversation takes. Skip what does not apply.
 useful without each other, propose a split. Refine the first part now and note the rest as
 short `draft` issues, if the user agrees.
 
-**Stop when no answer would change what gets built.** Not after a fixed number of questions.
-When the user wants to stop earlier, stop, and write down what is still open.
+**Stop when every branch is settled**, so when no answer would still change what gets built and
+nothing is silently assumed. Not after a fixed number of questions. Then sum up what was decided
+in a few lines and ask whether you understood each other. Write the issue only after a yes.
+
+When the user wants to stop earlier, stop and write down what is still open.
 
 ## 3. Write the issue
 
@@ -100,3 +112,8 @@ Then the next step:
 
 - There is a screen: propose `/wheel7:prototype` with the issue number.
 - There is no screen: the developer can judge whether it is `ready`.
+
+---
+
+The way of interviewing, with a tree of decisions, rounds and a proposal per question, comes from
+the `grilling` skill in [mattpocock/skills](https://github.com/mattpocock/skills) (MIT).
