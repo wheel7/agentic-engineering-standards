@@ -36,12 +36,15 @@ Start with one or two sentences that say what you think the idea is. Then ask.
 - **Treat the idea as a tree of decisions.** Every answer opens the decisions that hang off it.
   Ask only what can be answered now. A question that depends on an answer you do not have yet
   waits, and you never guess that answer to get on.
-- **One question at a time** to somebody who is not a developer. Wait for the answer.
-- **In rounds to a developer**: ask everything that can be answered now in one go, numbered, and
-  wait. Then work out what the answers opened up and ask the next round. Go one at a time when
-  the developer prefers that.
-- **Give your own proposal with every question**, and why. Word the question so that "yes"
-  accepts the proposal.
+- **One question at a time**, to everybody. Wait for the answer before you ask the next one.
+- **With answers to choose from.** Give two to four real options, each with what it means in
+  practice. Put your own proposal first, marked as recommended, and say why. Another answer is
+  always possible.
+- **Use the question tool** (`AskUserQuestion`) when it is available, with one question per call.
+  Everything needed to answer is in the question itself. Without the tool, write the options as
+  A, B and C.
+- **No made-up options.** When a question is really open, such as what goes wrong now, ask it
+  open and give an example of an answer.
 - **Facts are yours, decisions are theirs.** Look a fact up, in a subagent when it takes a lot of
   reading. Put every decision to the user, also when the answer looks obvious to you.
 - **In the language of the user and in everyday words.** To somebody who is not a developer,
@@ -115,5 +118,4 @@ Then the next step:
 
 ---
 
-The way of interviewing, with a tree of decisions, rounds and a proposal per question, comes from
-the `grilling` skill in [mattpocock/skills](https://github.com/mattpocock/skills) (MIT).
+The way of interviewing, with a tree of decisions and a proposal per question, comes from the `grilling` skill in [mattpocock/skills](https://github.com/mattpocock/skills) (MIT).

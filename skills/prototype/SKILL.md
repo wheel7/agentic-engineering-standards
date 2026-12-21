@@ -27,8 +27,10 @@ colors, while nobody has asked yet whether a block should be there at all.
 
 ## 2. Agree on the layout
 
-Ask one question at a time, with your own proposal, in the language of the user and in
-everyday words. What the issue already answers is not asked again.
+Ask one question at a time, in the language of the user and in everyday words. Give two to four
+answers to choose from, with your own proposal first and why. Use the question tool
+(`AskUserQuestion`) when it is available, with one question per call. What the issue already
+answers is not asked again.
 
 - **What does somebody come here to do?** One thing. That gets the best place. Two equally
   important things are often two screens.
