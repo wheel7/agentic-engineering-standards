@@ -289,7 +289,8 @@ and why.
    `dotnet tool install --global aspire.cli` when it is not.
 8. **CI/CD** per `@.standards/ops/ci-cd.md`: the workflows, with `submodules: recursive`
    in every checkout. CD triggers on a successful CI run, never on push, or a red test
-   will not stop a deploy.
+   will not stop a deploy. A file `VERSION` in the root with `1.0.0`, which CD puts on every
+   image, per `@.standards/general/git-workflow.md` chapter 6.
 9. **Branch and protection** per `@.standards/general/git-workflow.md`: one long-lived
    branch, `main`, protected, with the required checks on it. There is no `develop`. Whether
    the project has more than one developer, asked at question 9, decides whether a review

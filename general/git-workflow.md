@@ -247,12 +247,40 @@ notice that the rules were written for one person.
 
 ## 6. Versions and tags
 
-We do not give the application a version number. The image tag is the git SHA, and the
-`production` tag records what is live. That is enough to answer every question anybody actually asks, which
-is what is running and what changed since.
+Every application has a version number, `MAJOR.MINOR.PATCH`, in a file called `VERSION` in
+the root of the repository: one line, nothing else. A new repository starts at `1.0.0`.
 
-Semantic versioning starts mattering the moment somebody else consumes what you build, so
-a library or a published API gets one then, and not before.
+**The version is for people, not for the pipeline.** It shows at a glance which version runs
+where: in the overview of the environments, in the pull request that takes it to production
+and, where the application shows it, in its own header. Nothing is decided on it. The image
+tag is still the git SHA, rollouts pick images by commit (time), and the `production` tag
+records what is live. Those answer what is running and what changed since; the version makes
+that readable.
+
+**Raise it in the pull request that makes the change**, measured by what a user notices:
+
+- **Patch**: a fix or polish, without the application being able to do anything new. Layout,
+  texts, a bug that made something not do what it should have done.
+- **Minor**: something new a user can do or see: a button, a setting, a screen, a rule, or a
+  change that noticeably alters the outcome.
+- **Major**: a break with what was there: something that disappears, old links or saved data
+  that stop working, a rebuild of a whole part.
+- When in doubt, the higher of the two, with a line in the pull request saying why.
+
+A pull request that changes nothing a user notices, such as a dependency update, a
+refactoring or a change to CI, leaves the version alone. Two builds with the same version are
+therefore normal; the commit tells them apart.
+
+**One file, not `package.json` or a `.csproj`**, because it works the same in every kind of
+repository, a .NET API, a React frontend, PHP or a static site. CD reads it, see
+[`../ops/ci-cd.md`](../ops/ci-cd.md) chapter 5; a frontend that shows the version reads it at
+build time. Keep the `version` in `package.json` at `0.0.0`, so there is one number to raise.
+
+There is no git tag per version: the commit in the image tag already points at it.
+
+A library or a published API that somebody else consumes needs more than this: semantic
+versioning as a contract, where a major version promises a breaking change. That starts
+the moment there is such a consumer, and not before.
 
 ---
 

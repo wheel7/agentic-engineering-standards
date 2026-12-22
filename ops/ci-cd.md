@@ -475,6 +475,35 @@ later that nobody is looking at. After any change to `cd.yml` or `deploy.yml`, w
 CD run that follows the merge. The first project found the missing buildx step that way,
 in an example that had been in this document from the start.
 
+### The version
+
+Every image carries the version from `VERSION` in the repository root (see
+[`../general/git-workflow.md`](../general/git-workflow.md) chapter 6) as the label
+`org.opencontainers.image.version`. The build job reads the file before it builds and fails
+when it is not `MAJOR.MINOR.PATCH`, so a typo stops the run before anything is pushed:
+
+```yaml
+      - name: Version from VERSION
+        id: version
+        run: |
+          version=$(tr -d '[:space:]' < VERSION)
+          if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error file=VERSION::VERSION must be MAJOR.MINOR.PATCH, not '$version'"
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - uses: docker/build-push-action@v7
+        with:
+          # ...
+          labels: org.opencontainers.image.version=${{ steps.version.outputs.version }}
+```
+
+Where a rollout tool picks the newest image by a sortable tag, as on the k3s clusters with
+Flux (`main-<commit time>-<short commit>`), the version goes at the end of that tag:
+`main-20261222084034-a725a00-v1.4.0`. The tool still sorts on the commit time; the version is
+only there to be read, in the hosting repository and in every pull request to production.
+
 ### The smoke test
 
 The gate stops a build that fails its tests. It does not notice a deploy that succeeded
@@ -640,3 +669,4 @@ What has to be tested before any of this is worth running is in
 8. Working alone? Branch protection still applies, and the admin bypass stays unused.
    See [`../general/git-workflow.md`](../general/git-workflow.md).
 9. Watch the first deploy manually, including the migration step.
+10. A file `VERSION` in the root with `1.0.0`, read by CD, see chapter 5.
