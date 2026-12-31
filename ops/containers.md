@@ -33,7 +33,7 @@ COPY . .
 RUN dotnet publish "src/TodoApp.Api/TodoApp.Api.csproj" \
     -c Release -o /app/publish --no-restore
 
-FROM mcr.microsoft.com/dotnet/aspnet:10.0-noble-chiseled AS final
+FROM mcr.microsoft.com/dotnet/aspnet:10.0-noble-chiseled-extra AS final
 WORKDIR /app
 COPY --from=build /app/publish .
 
@@ -52,6 +52,19 @@ Why it looks like this:
 - **Chiseled runtime image.** No shell, no package manager, much less to patch. Does not
   work if you want to debug inside the container; use `10.0-noble` without chiseled in
   that case.
+- **The `-extra` variant, always.** The plain chiseled image has no ICU and no tzdata, and it
+  sets `DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=true`. In it `CultureInfo.GetCultureInfo("nl-NL")`
+  throws, `TimeZoneInfo.FindSystemTimeZoneById("Europe/Amsterdam")` throws, and a
+  culture-aware sort quietly becomes an ordinal one. A laptop and a CI runner have both, so
+  every test passes and the first sign is a 500 on a deployed environment. `-extra` adds
+  ICU and tzdata for about 16 MB, and makes the image behave like the machines the tests ran
+  on. Every image gets it, the migrator and a worker too, also when the code uses no culture
+  today: the day it does, nothing warns. So no `InvariantGlobalization` in the project files
+  and no copying of `/usr/share/zoneinfo` into the image either.
+
+  The rule came from Breinmakers, where an upload that title-cased place names with `nl-NL`
+  worked everywhere except on acceptance. By then five projects had the plain image, and each
+  had closed the gap in its own way or not at all.
 - **`USER $APP_UID`.** Since .NET 8 the images have a non-root user built in. There is no
   reason at all to run as root.
 - **Port 8080.** The default since .NET 8, precisely because a non-root process may not
@@ -409,7 +422,7 @@ serve a production build, see [`ci-cd.md`](ci-cd.md).
 
 1. `Dockerfile` next to the entry point, build context is the root.
 2. `.dockerignore` present and up to date.
-3. Runtime image is chiseled and runs as non-root on port 8080.
+3. Runtime image is `chiseled-extra`, in every Dockerfile, and runs as non-root on port 8080.
 4. `aspire run` gives a working application with a database, pgAdmin and the dashboard, on
    HTTPS, on the project's own ports. `docker compose up` gives the database and the API
    image, for the journeys.
